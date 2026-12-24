@@ -2,7 +2,7 @@
 
 Anleitung für Lehrkräfte des Rhein-Gymnasiums Köln: selbstreguliertes Lernen (SRL) im Kursnotizbuch umsetzen.
 
-**Start:** `index.html`. Die Seite läuft im Browser am PC, iPad und Handy. Jedes Kapitel gibt es zweimal mit identischem Ton: als automatische HTML-Anleitung und als Film.
+**Start:** `index.html`, online: <https://inf-rg.github.io/srl/>. Die Seite läuft im Browser am PC, iPad und Handy. Jedes Kapitel gibt es zweimal mit identischem Ton: als automatische HTML-Anleitung und als Film.
 
 | Nr. | Kapitel | Seite im Notizbuch „SRL-Beispiel“ |
 |---|---|---|
