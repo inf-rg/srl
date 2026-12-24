@@ -13,7 +13,7 @@ function leiste(st){var a=['Aktivität','Chat','Teams','Aufgaben','Kalender'];
 function links(st){var w=['Class Notebook','Kursarbeit','Aufgaben','Noten'];
  return '<div class="b-team"><div class="zur">‹ Alle Teams</div><div class="tn"'+d('team')+'><b>'+e(st.team.slice(0,1))+'</b><span>'+e(st.team)+'</span></div>'+w.map(function(x){return '<div class="l'+(st.links==x?' an':'')+'"'+d('links:'+x)+'>'+x+'</div>';}).join('')+'<hr><div class="kl">Hauptkanäle</div><div class="l k'+(st.app=='kanal'?' an':'')+'">Allgemein</div></div>';}
 var B={
- leer:function(){return '<div class="leer">Wählen Sie links einen Abschnitt.</div>';},
+ leer:function(){return '<div class="leer">Wähle links einen Abschnitt.</div>';},
  plan:function(l){var z=[['4','Wie sicher ist Caesar?','Brute Force','Caesar-Scheibe'],['5','Häufigkeitsanalyse','Buchstaben zählen','Tipp 1, 2, 3'],['6','Strategien wählen','Strategien vergleichen','Übersicht']];
   return '<div class="kasten"'+d('x:ziel')+'><b>Mein Ziel:</b> <span class="lin"></span></div><table'+d('x:tab')+'><tr><th>Std.</th><th>Thema</th><th'+'>Strategie</th><th>Hilfen</th><th style="white-space:nowrap">✔ ~ ?</th></tr>'+z.map(function(r,i){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td'+(i==1?d('x:strategie'):'')+'>'+(l&&i==1?'<u>'+r[2]+'</u>':r[2])+'</td><td>'+(l?'<u>'+r[3]+'</u>':r[3])+'</td><td></td></tr>';}).join('')+'</table><div class="kasten gruen"><b>Das mache ich beim nächsten Mal anders:</b></div>';},
  planlink:function(){return B.plan(1);},
@@ -56,7 +56,7 @@ var karte={
  paar:function(){return '<div class="b-p"><div class="on"><span>'+ik.on+'</span><h2>OneNote</h2><b>zeigt den Lernprozess</b><p>Lernplan, Strategien, Stopp-Punkte, Reflexion</p></div><div class="te"><span>'+ik.te+'</span><h2>Teams</h2><b>gibt den Takt vor</b><p>Start, Zwischenstand, Termin, Abgabe</p></div></div>';},
  phasen:function(s){return '<div class="b-ph"><h2>Der Weg vom SRL-Plakat</h2><div>'+PH.map(function(p,i){return '<div class="'+(i+1==s.an?'an':i+1<s.an?'war':'')+'"><i>'+(i+1)+'</i><b>'+p[0]+'</b><span>'+p[1]+'</span></div>';}).join('<em>→</em>')+'</div></div>';},
  gegen:function(s){return '<div class="b-g"><div class="no"><h2>So nicht</h2><p>„Hier sind die Aufgaben. Ihr macht das selbst.“</p></div><div class="ja" style="opacity:'+(s.teil>1?1:.12)+'"><h2>So ist es gut</h2><p>Strategie vormachen<br>Rückmeldung geben<br>Hilfen langsam abbauen</p></div></div>';},
- fazit:function(s){return '<div class="b-f"><div class="str"></div><h2>Das haben Sie gelernt</h2>'+s.punkte.map(function(p){return '<div class="zl"><b>'+e(p[0])+'</b><span>'+e(p[1])+'</span></div>';}).join('')+'<p>'+e(s.tipp)+'</p></div>';}
+ fazit:function(s){return '<div class="b-f"><div class="str"></div><h2>Das hast du gelernt</h2>'+s.punkte.map(function(p){return '<div class="zl"><b>'+e(p[0])+'</b><span>'+e(p[1])+'</span></div>';}).join('')+'<p>'+e(s.tipp)+'</p></div>';}
 };
 function misch(a,b){var r={},k;for(k in a)r[k]=a[k];for(k in b||{})r[k]=b[k];return r;}
 var glatt=function(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
