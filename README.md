@@ -43,4 +43,4 @@ Die Oberfläche ist vereinfacht nachgezeichnet.
 
 ## Lizenz
 
-[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de), Carsten Reinhardt. Mit Hilfe von KI erstellt. Alle Namen in den Beispielen sind erfunden. Schriften Nunito und Inter: SIL Open Font License 1.1. Es besteht keine Verbindung zu Microsoft.
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de), Carsten Reinhardt. Mit Hilfe von KI erstellt. Die SRL-Symbole sind eigene Entwürfe von Carsten Reinhardt und stehen unter derselben Lizenz. Alle Namen in den Beispielen sind erfunden. Schriften Nunito und Inter: SIL Open Font License 1.1. Es besteht keine Verbindung zu Microsoft.
