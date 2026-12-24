@@ -25,3 +25,4 @@ button:hover,.kn:hover{filter:brightness(.96)}.haupt{background:var(--acc)}:focu
 .weiter{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 footer{max-width:1180px;margin:0 auto;padding:0 18px 30px;font-size:14px;color:#47596e}
 @media(max-width:820px){.zwei{grid-template-columns:1fr}.kopf img{display:none}.kopf h1{font-size:18px}h2{font-size:25px}.karte{padding:18px}}
+.symb{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;text-align:center;font-weight:800;line-height:1.25}.symb svg{display:block;width:84px;height:84px;margin:0 auto 6px}

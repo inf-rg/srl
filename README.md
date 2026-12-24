@@ -23,6 +23,7 @@ Anleitung für Lehrkräfte des Rhein-Gymnasiums Köln: selbstreguliertes Lernen 
 | `assets/js/buehne.js` | zeichnet die Szenen, für Seite und Film gleich |
 | `assets/js/seite.js` | Übersicht, Menü und Spieler |
 | `assets/js/zeiten.js` | Satzlängen, automatisch erzeugt |
+| `assets/srl/` | SRL-Symbole (Satz Mondrian); `assets/js/symbole.js` ist daraus erzeugt |
 | `ton/` | eine Tonspur je Kapitel (Stimme: Katja) |
 | `filme/` | Filme mit Ton, `filme/stumm/` ohne Ton |
 | `tools/` | Skripte zum Vertonen, Bauen und Prüfen |

@@ -2,6 +2,7 @@
    Alles hängt nur von der Zeit ab: buehne.zeige(t) liefert immer dasselbe Bild. */
 (function(){
 var e=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+var sy=function(k,g){return '<span class="sy" style="width:'+g+'px;height:'+g+'px">'+window.SYM[k]+'</span>';};
 var d=function(z){return ' data-z="'+e(z)+'"';};
 var ik={
  waffel:'<svg viewBox="0 0 20 20" width="18">'+[3,10,17].map(function(y){return [3,10,17].map(function(x){return '<circle cx="'+x+'" cy="'+y+'" r="1.7" fill="#444"/>';}).join('');}).join('')+'</svg>',
@@ -15,11 +16,11 @@ function links(st){var w=['Class Notebook','Kursarbeit','Aufgaben','Noten'];
 var B={
  leer:function(){return '<div class="leer">Wähle links einen Abschnitt.</div>';},
  plan:function(l){var z=[['4','Wie sicher ist Caesar?','Brute Force','Caesar-Scheibe'],['5','Häufigkeitsanalyse','Buchstaben zählen','Tipp 1, 2, 3'],['6','Strategien wählen','Strategien vergleichen','Übersicht']];
-  return '<div class="kasten"'+d('x:ziel')+'><b>Mein Ziel:</b> <span class="lin"></span></div><table'+d('x:tab')+'><tr><th>Std.</th><th>Thema</th><th'+'>Strategie</th><th>Hilfen</th><th style="white-space:nowrap">✔ ~ ?</th></tr>'+z.map(function(r,i){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td'+(i==1?d('x:strategie'):'')+'>'+(l&&i==1?'<u>'+r[2]+'</u>':r[2])+'</td><td>'+(l?'<u>'+r[3]+'</u>':r[3])+'</td><td></td></tr>';}).join('')+'</table><div class="kasten gruen"><b>Das mache ich beim nächsten Mal anders:</b></div>';},
+  return '<div class="kasten"'+d('x:ziel')+'>'+sy('ziel',38)+'<b>Mein Ziel:</b> <span class="lin"></span></div><table'+d('x:tab')+'><tr><th>Std.</th><th>Thema</th><th'+'>Strategie</th><th>Hilfen</th><th style="white-space:nowrap">✔ ~ ?</th></tr>'+z.map(function(r,i){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td'+(i==1?d('x:strategie'):'')+'>'+(l&&i==1?'<u>'+r[2]+'</u>':r[2])+'</td><td>'+(l?'<u>'+r[3]+'</u>':r[3])+'</td><td></td></tr>';}).join('')+'</table><div class="kasten gruen">'+sy('reagieren',38)+'<b>Das mache ich beim nächsten Mal anders:</b></div>';},
  planlink:function(){return B.plan(1);},
- strat:function(){var z=[['Ich weiß nicht, worauf ich hinarbeite.','Ziele setzen'],['Es ist so viel, ich fange nicht an.','Planen'],['Komme ich voran?','Anhalten und prüfen'],['Ich stecke fest.','Gezielt Hilfe holen']];
-  return '<table'+d('x:problem')+'><tr><th>Mein Problem</th><th>Diese Karte hilft</th></tr>'+z.map(function(r){return '<tr><td>'+r[0]+'</td><td><u>'+r[1]+'</u></td></tr>';}).join('')+'</table>';},
- karte:function(){return '<ol><li>Arbeite etwa 20 Minuten.</li><li>Halte kurz an und lies dein Ziel.</li><li>Frage dich: Komme ich voran?</li><li>Wenn nein: Was ändere ich jetzt?</li></ol><div class="kasten"'+d('x:bsp')+'><b>Beispiel:</b> „Nach 20 Minuten habe ich erst zwei Buchstaben. Ich suche ab jetzt nach kurzen Wörtern.“</div>';},
+ strat:function(){var z=[['Ich weiß nicht, worauf ich hinarbeite.','Ziele setzen','ziel'],['Ich weiß nicht, was ich schon kann.','Vorwissen ordnen','strategie'],['Komme ich voran?','Anhalten und prüfen','pruefen'],['Ich bin fertig. Und jetzt?','Reflektieren','reagieren']];
+  return '<table'+d('x:problem')+'><tr><th>Schritt</th><th>Mein Problem</th><th>Diese Karte hilft</th></tr>'+z.map(function(r){return '<tr><td style="padding:4px 8px;width:64px">'+sy(r[2],46)+'</td><td>'+r[0]+'</td><td><u>'+r[1]+'</u></td></tr>';}).join('')+'</table>';},
+ karte:function(){return sy('pruefen',58)+'<ol><li>Arbeite etwa 20 Minuten.</li><li>Halte kurz an und lies dein Ziel.</li><li>Frage dich: Komme ich voran?</li><li>Wenn nein: Was ändere ich jetzt?</li></ol><div class="kasten"'+d('x:bsp')+'><b>Beispiel:</b> „Nach 20 Minuten habe ich erst zwei Buchstaben. Ich suche ab jetzt nach kurzen Wörtern.“</div>';},
  aufgabe:function(){return '<div class="kasten bl mono">DLY LPUL NLOLPTL UHJOYPJOA …</div><p>Knacke den Text. Notiere, wie du vorgehst.</p><div class="kasten"'+d('x:hilfe')+'><b>Diese Hilfe habe ich gebraucht:</b><br>keine / Tipp 1 / Tipp 2 / Tipp 3</div>';},
  tipp1:function(){return '<div class="kasten"'+d('x:tipp')+'>Im Deutschen kommen nicht alle Buchstaben gleich oft vor.</div>';},
  tipp2:function(){return '<div'+d('x:tipp')+'><ol><li>Zähle, wie oft jeder Buchstabe vorkommt.</li><li>Nimm an, der häufigste steht für E.</li><li>Berechne die Verschiebung.</li></ol></div>';},
@@ -50,11 +51,11 @@ function aufgaben(st,tipp,feld){
  return '<div class="b-auf"><div class="kz"><h1>Neue Aufgabe</h1><div class="btn"'+d('f:zuweisen')+'>Zuweisen</div></div><label>Titel</label>'+v('titel','Titel eingeben')+'<label>Anweisungen</label>'+v('text','Anweisungen eingeben')+'<div class="zw"><div><label>Rubrik</label><div class="ein"'+d('f:rubrik')+'>'+(f.rubrik?'▦ Kriterienraster: 3 Kriterien':'<span>▦ Rubrik hinzufügen</span>')+'</div></div><div><label>Fälligkeitsdatum</label><div class="ein"'+d('f:datum')+'>22. Januar, 18:00 Uhr</div></div></div></div>';}
 function kanal(){return '<div class="b-auf"><h1>Allgemein</h1><div class="aufg"><b>Neue Reihe: Geheim ist geheim?</b><span>Zeitraum: 9 Stunden. Füllt bis Freitag Ziel und Ampel aus.</span></div></div>';}
 function ui(st,tipp,ziel){return '<div class="b-ui">'+'<div class="b-top">'+ik.waffel+'<span class="ico">'+ik.te+'</span><div class="su">Suchen</div><u></u></div>'+leiste(st)+links(st)+(st.app=='nb'?notiz(st,tipp):st.app=='auf'?aufgaben(st,tipp,ziel):kanal())+(st.meldung?'<div class="mel">✔ '+e(st.meldung)+'</div>':'')+'</div>';}
-var PH=[['Ziel setzen','im Lernplan'],['Strategie wählen','Karten in der Bibliothek'],['Überprüfen','Stopp-Punkte'],['Reagieren','„Das ändere ich“']];
+var PH=[['Ziel setzen','im Lernplan','ziel'],['Strategie wählen','Karten in der Bibliothek','strategie'],['Überprüfen','Stopp-Punkte','pruefen'],['Reagieren','„Das ändere ich“','reagieren']];
 var karte={
  titel:function(s,k){return '<div class="b-k"><div class="str"></div><div class="lo">'+ik.on+ik.te+'</div><h1>'+e(k.titel)+'</h1><p>'+e(k.unter)+'</p><img src="assets/logo.png" alt="Rhein-Gymnasium"><small>Video erstellt mit Hilfe von KI durch C. Reinhardt</small></div>';},
  paar:function(){return '<div class="b-p"><div class="on"><span>'+ik.on+'</span><h2>OneNote</h2><b>zeigt den Lernprozess</b><p>Lernplan, Strategien, Stopp-Punkte, Reflexion</p></div><div class="te"><span>'+ik.te+'</span><h2>Teams</h2><b>gibt den Takt vor</b><p>Start, Zwischenstand, Termin, Abgabe</p></div></div>';},
- phasen:function(s){return '<div class="b-ph"><h2>Der Weg vom SRL-Plakat</h2><div>'+PH.map(function(p,i){return '<div class="'+(i+1==s.an?'an':i+1<s.an?'war':'')+'"><i>'+(i+1)+'</i><b>'+p[0]+'</b><span>'+p[1]+'</span></div>';}).join('<em>→</em>')+'</div></div>';},
+ phasen:function(s){return '<div class="b-ph"><h2>Der Weg vom SRL-Plakat</h2><div>'+PH.map(function(p,i){return '<div class="'+(i+1==s.an?'an':i+1<s.an?'war':'')+'"><i>'+(i+1)+'</i>'+sy(p[2],128)+'<b>'+p[0]+'</b><span>'+p[1]+'</span></div>';}).join('<em>→</em>')+'</div></div>';},
  gegen:function(s){return '<div class="b-g"><div class="no"><h2>So nicht</h2><p>„Hier sind die Aufgaben. Ihr macht das selbst.“</p></div><div class="ja" style="opacity:'+(s.teil>1?1:.12)+'"><h2>So ist es gut</h2><p>Strategie vormachen<br>Rückmeldung geben<br>Hilfen langsam abbauen</p></div></div>';},
  fazit:function(s){return '<div class="b-f"><div class="str"></div><h2>Das hast du gelernt</h2>'+s.punkte.map(function(p){return '<div class="zl"><b>'+e(p[0])+'</b><span>'+e(p[1])+'</span></div>';}).join('')+'<p>'+e(s.tipp)+'</p></div>';}
 };
